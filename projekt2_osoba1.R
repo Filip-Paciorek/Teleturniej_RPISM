@@ -11,18 +11,19 @@ n_lista = c(10, 20, 30, 50, 100, 200, 300)
 rho_lista = c(0, 0.2, 0.4)
 
 wyniki_n <- data.frame()
-
+#przetestuj kazda kombinacje rho i n
 for (rho in rho_lista) {
   for (n in n_lista) {
+    #powtorz M razy losowanie prob z rozkladu norm. i zwroc tylko pvalue
     p_vals <- replicate(M, {
       x = rnorm(n)
       z = rnorm(n)
       y = rho * x + sqrt(1 - rho^2) * z
       cor.test(x, y, method = "pearson")$p.value
     })
-    
+    #ile % przypadkow test odrzucil h0
     odrzucenia = mean(p_vals < alpha)
-    
+    # dokleja wiersz do naszej tabelki
     wyniki_n <- rbind(wyniki_n, data.frame(
       n = n,
       rho = rho,
